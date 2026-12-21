@@ -1,0 +1,56 @@
+{
+  "name": "ship-project",
+  "version": "0.0.0",
+  "description": "Where every task is right now, what can go to production, and which tasks have been stuck for too long. Built from git and deploys, sent to Telegram.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rin-Boro/ship-project.git"
+  },
+  "homepage": "https://github.com/Rin-Boro/ship-project#readme",
+  "bugs": "https://github.com/Rin-Boro/ship-project/issues",
+  "bin": {
+    "ship-project": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test",
+    "lint": "eslint .",
+    "format": "prettier --write src test"
+  },
+  "keywords": [
+    "cli",
+    "github-projects",
+    "kanban",
+    "release",
+    "deploy",
+    "staging",
+    "telegram",
+    "telegram-bot",
+    "pull-requests",
+    "cycle-time",
+    "ai-agents"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cac": "^7.1.1",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
