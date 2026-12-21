@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { presets, type PresetName } from '../core/presets.js';
 import type { Config, Deploy, Facts, PullRequest, Signal, Task } from '../core/types.js';
+import type { TelegramSettings } from '../sinks/telegram.js';
 import { gitFacts } from './git.js';
 import { githubFacts, githubToken } from './github.js';
 
@@ -21,6 +22,8 @@ export interface Settings extends Config {
   field?: string;
   /** language of column names and messages */
   lang?: 'en' | 'ru';
+  /** where messages go and who is who there; the bot token stays in TELEGRAM_BOT_TOKEN */
+  telegram?: TelegramSettings;
 }
 
 /** ship-project.json in the repo, on top of a preset. */

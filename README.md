@@ -4,7 +4,7 @@ Where every task is right now, what can go to production, and which tasks have b
 
 [Русская версия](README.ru.md)
 
-> Early days. It already reads git and GitHub, prints the board and moves cards on GitHub Projects; Telegram and the Action come next.
+> Early days. It already reads git and GitHub, prints the board and moves cards on GitHub Projects and posts to Telegram; the Action comes next.
 
 ```sh
 npx ship-project                 # in a repo folder
@@ -86,6 +86,33 @@ Or point it at a board you already have: `"project": "https://github.com/orgs/ac
 New boards come with GitHub's own workflows ("Item closed" → Done, "Pull request merged" → Done). They'll fight ship-project, which puts the card back on the next sync. Turn them off under the board's ⋯ → Workflows.
 
 The token needs the `project` scope: `gh auth refresh -s project`.
+
+## Messages in Telegram
+
+1. Make a bot with [@BotFather](https://t.me/BotFather) and put its token in `TELEGRAM_BOT_TOKEN`.
+2. Add the bot to your group as an admin that may manage topics, and write anything there.
+3. Run:
+
+```sh
+npx ship-project telegram      # finds the group, creates the topics Production, Staging, Tests
+npx ship-project notify --dry  # what it would say
+npx ship-project notify        # say it
+```
+
+`telegram` writes the group, the topics and everyone it found on the board into `ship-project.json`. Fill in their Telegram names:
+
+```json
+"telegram": {
+  "chat": -1001234567890,
+  "topics": { "production": 2, "staging": 3, "tests": 4 },
+  "people": { "octocat": "@octo", "ann": 123456789 },
+  "tester": ["@qa_kate"]
+}
+```
+
+A name gets an @ mention, a number gets a link that pings that user. Someone missing from `people` is written by their GitHub login without an @, so a stranger with the same nickname isn't pinged.
+
+`notify` sends what happened since its last run, one message per topic, and remembers what it sent in `.ship-project/sent.json` (add `.ship-project/` to `.gitignore`). The first run sends nothing, it only remembers where things stand, so a new bot doesn't post a month of history. `--since 2026-12-01` sends older events anyway. Run it by cron or after each deploy; the Action will do that for you.
 
 ## Settings
 
