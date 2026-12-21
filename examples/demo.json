@@ -1,0 +1,67 @@
+{
+  "repos": [
+    {
+      "name": "web",
+      "main": [
+        { "repo": "web", "sha": "a000000", "at": "2026-12-01T10:00:00Z", "message": "Initial" },
+        { "repo": "web", "sha": "a111111", "at": "2026-12-03T10:00:00Z", "message": "Add login (#10)", "author": "ann" },
+        { "repo": "web", "sha": "a222222", "at": "2026-12-03T11:00:00Z", "message": "Fix typo" },
+        {
+          "repo": "web",
+          "sha": "a333333",
+          "at": "2026-12-04T10:00:00Z",
+          "message": "Merge pull request #11 from bob/73-billing",
+          "author": "bob"
+        },
+        { "repo": "web", "sha": "a444444", "at": "2026-12-05T10:00:00Z", "message": "Profile page (#12)", "author": "cid" },
+        { "repo": "web", "sha": "a555555", "at": "2026-12-08T10:00:00Z", "message": "Fix login button #45", "author": "ann" }
+      ]
+    }
+  ],
+  "pulls": [
+    {
+      "repo": "web",
+      "number": 10,
+      "title": "Add login",
+      "branch": "feature/45-login",
+      "author": "ann",
+      "openedAt": "2026-12-02T10:00:00Z",
+      "mergedAt": "2026-12-03T10:00:00Z"
+    },
+    {
+      "repo": "web",
+      "number": 11,
+      "title": "Billing",
+      "branch": "73-billing",
+      "author": "bob",
+      "openedAt": "2026-12-02T10:00:00Z",
+      "mergedAt": "2026-12-04T10:00:00Z"
+    },
+    {
+      "repo": "web",
+      "number": 12,
+      "title": "Profile #80",
+      "branch": "profile",
+      "author": "cid",
+      "openedAt": "2026-12-04T10:00:00Z",
+      "mergedAt": "2026-12-05T10:00:00Z"
+    }
+  ],
+  "tasks": [
+    { "id": "web#45", "title": "Login" },
+    { "id": "web#73", "title": "Billing" },
+    { "id": "web#80", "title": "Profile", "dependsOn": ["web#73"] }
+  ],
+  "deploys": [
+    { "repo": "web", "env": "production", "sha": "a000000", "at": "2026-12-01T12:00:00Z" },
+    { "repo": "web", "env": "staging", "sha": "a444444", "at": "2026-12-05T12:00:00Z" },
+    { "repo": "web", "env": "staging", "sha": "a555555", "at": "2026-12-08T12:00:00Z" }
+  ],
+  "signals": [
+    { "task": "web#45", "kind": "checked", "by": "ann", "at": "2026-12-06T10:00:00Z" },
+    { "task": "web#45", "kind": "returned", "by": "tess", "note": "кнопка входа ничего не делает", "at": "2026-12-07T10:00:00Z" },
+    { "task": "web#73", "kind": "checked", "by": "bob", "at": "2026-12-06T10:00:00Z" },
+    { "task": "web#80", "kind": "checked", "by": "cid", "at": "2026-12-06T11:00:00Z" },
+    { "task": "web#80", "kind": "approved", "by": "tess", "at": "2026-12-06T16:00:00Z" }
+  ]
+}

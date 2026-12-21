@@ -4,7 +4,9 @@ Where every task is right now, what can go to production, and which tasks have b
 
 [Русская версия](README.ru.md)
 
-> Early days. The idea is settled, the code isn't written yet.
+> Early days. The core is in: it works out the board, the release plan, stuck tasks and messages from facts. Reading those facts from git, GitHub and deploys comes next.
+>
+> Try it on the example: `npx ship-project board --facts examples/demo.json --since 2026-12-06`
 
 ## The idea
 
