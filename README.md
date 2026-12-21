@@ -4,7 +4,7 @@ Where every task is right now, what can go to production, and which tasks have b
 
 [Русская версия](README.ru.md)
 
-> Early days. It already reads git and GitHub and prints the board; GitHub Projects, Telegram and the Action come next.
+> Early days. It already reads git and GitHub, prints the board and moves cards on GitHub Projects; Telegram and the Action come next.
 
 ```sh
 npx ship-project                 # in a repo folder
@@ -72,6 +72,20 @@ And the questions nobody answers well today:
 | `/return the button does nothing` or `/вернуть …` | sent back, with a note              |
 
 Task numbers come from PR titles, branch names (`feature/45-login`), commit messages and "closes #45". A PR that names no task is a task itself.
+
+## The board on GitHub Projects
+
+```sh
+npx ship-project init          # creates a board for the repo and saves it to ship-project.json
+npx ship-project sync --dry    # what would move
+npx ship-project sync          # move the cards
+```
+
+Or point it at a board you already have: `"project": "https://github.com/orgs/acme/projects/3"`. The columns are added as options of the `Status` field. Options you already have stay, and so does every card ship-project knows nothing about, like a backlog. Finished tasks older than two weeks aren't added.
+
+New boards come with GitHub's own workflows ("Item closed" → Done, "Pull request merged" → Done). They'll fight ship-project, which puts the card back on the next sync. Turn them off under the board's ⋯ → Workflows.
+
+The token needs the `project` scope: `gh auth refresh -s project`.
 
 ## Settings
 

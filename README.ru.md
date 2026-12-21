@@ -4,7 +4,7 @@
 
 [English version](README.md)
 
-> Пока только начало. Уже читает git и GitHub и показывает борд; дальше GitHub Projects, Telegram и Action.
+> Пока только начало. Уже читает git и GitHub, показывает борд и двигает карточки в GitHub Projects; дальше Telegram и Action.
 
 ```sh
 npx ship-project                 # в папке репозитория
@@ -72,6 +72,20 @@ ship-project читает git, пулл-реквесты и деплои, пон
 | `/вернуть кнопка не работает` или `/return …` | вернули с замечанием            |
 
 Номера задач берутся из названий PR, имён веток (`feature/45-login`), сообщений коммитов и «closes #45». PR без задачи сам считается задачей.
+
+## Борд в GitHub Projects
+
+```sh
+npx ship-project init          # создаёт борд для репозитория и записывает его в ship-project.json
+npx ship-project sync --dry    # что передвинется
+npx ship-project sync          # передвинуть карточки
+```
+
+Или укажи борд, который уже есть: `"project": "https://github.com/orgs/acme/projects/3"`. Колонки добавляются вариантами поля `Status`. Варианты, которые уже есть, остаются, как и все карточки, о которых ship-project ничего не знает, например бэклог. Завершённые задачи старше двух недель на борд не добавляются.
+
+У нового борда включены встроенные правила GitHub («Item closed» → Done, «Pull request merged» → Done). Они будут спорить с ship-project, который вернёт карточку на место при следующей синхронизации. Их стоит выключить: ⋯ на борде → Workflows.
+
+Токену нужен доступ `project`: `gh auth refresh -s project`.
 
 ## Настройка
 

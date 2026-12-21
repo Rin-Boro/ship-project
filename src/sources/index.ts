@@ -15,6 +15,12 @@ export interface Settings extends Config {
   tags?: Record<string, string>;
   /** other repos of the same product, as folders next to this one */
   repos?: string[];
+  /** the GitHub Projects board to keep in step: a URL or owner/number */
+  project?: string;
+  /** the board's single-select field, Status unless said otherwise */
+  field?: string;
+  /** language of column names and messages */
+  lang?: 'en' | 'ru';
 }
 
 /** ship-project.json in the repo, on top of a preset. */
