@@ -84,6 +84,7 @@ describe('board', () => {
     const b = board(facts(), team, { now: Date.parse(day(7)) });
     expect(col(b, 'web#45')).toBe('ready');
     expect(col(b, 'web#73')).toBe('staging:checked');
+    expect(b.tasks.find((t) => t.id === 'web#73')!.title).toBe('Billing');
     expect(col(b, 'web#80')).toBe('ready');
     const t45 = b.tasks.find((t) => t.id === 'web#45')!;
     expect(t45.owner).toBe('ann');

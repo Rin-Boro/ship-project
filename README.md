@@ -4,9 +4,13 @@ Where every task is right now, what can go to production, and which tasks have b
 
 [Русская версия](README.ru.md)
 
-> Early days. The core is in: it works out the board, the release plan, stuck tasks and messages from facts. Reading those facts from git, GitHub and deploys comes next.
->
-> Try it on the example: `npx ship-project board --facts examples/demo.json --since 2026-12-06`
+> Early days. It already reads git and GitHub and prints the board; GitHub Projects, Telegram and the Action come next.
+
+```sh
+npx ship-project                 # in a repo folder
+npx ship-project ../api ../web   # several repos of one product
+npx ship-project --lang ru --since 2026-12-20   # and the messages it would send
+```
 
 ## The idea
 
@@ -45,6 +49,46 @@ And the questions nobody answers well today:
 - **Solo developers:** what's merged but not deployed, what's forgotten on staging, what goes out with the next deploy.
 - **Teams:** the whole board, Telegram topics, buttons, returns with notes, release checks.
 - **Vibe coders and AI agents:** what's live right now in plain words, the last version that worked, and an MCP server so the agent can ask "which of my tasks came back with notes" and fix them.
+
+## Where the facts come from
+
+**git**, no token needed:
+
+- the first-parent history of `main`;
+- what's deployed: a branch named after the environment (`staging`, `production`, `prod`…), or tags left by deploys (`deploy/stage/20261221-0621`, `prod/…`, `v1.4.0` for production). A release branch deployed before it was merged back counts from the moment it landed in `main`;
+- pull requests from merge messages, with their branch names.
+
+**GitHub**, if `GITHUB_TOKEN` is set or you're logged in with `gh`:
+
+- pull requests into `main` and the issues they close;
+- issues: assignee, "blocked by" links, or "Depends on #73" in the description;
+- deployments (Vercel, Netlify and others create them). Previews are skipped;
+- comments that say what a machine can't know:
+
+| Comment                                           | Means                               |
+| ------------------------------------------------- | ----------------------------------- |
+| `/checked` or `/проверил`                         | the developer checked it on staging |
+| `/ok` or `/принято`                               | the tester approved it              |
+| `/return the button does nothing` or `/вернуть …` | sent back, with a note              |
+
+Task numbers come from PR titles, branch names (`feature/45-login`), commit messages and "closes #45". A PR that names no task is a task itself.
+
+## Settings
+
+`ship-project.json` in the repo, all optional:
+
+```json
+{
+  "preset": "team",
+  "environments": { "Production – web": "production" },
+  "branches": { "staging": "develop" },
+  "tags": { "production": "release-*" },
+  "taskRepo": "acme/tasks",
+  "repos": ["../api"]
+}
+```
+
+Presets: `team` (developer and tester sign off on staging), `solo` (what's on staging can ship), `vibe` (main goes straight to production).
 
 ## How it will run
 

@@ -105,7 +105,10 @@ function where(column: string, envs: string[], checks: string[], lang: Lang): st
 export function planText(p: ReleasePlan, lang: Lang = 'en', envs: string[] = ['staging', 'production'], checks: string[] = []): string[] {
   const ru = lang === 'ru';
   const out: string[] = [];
-  const list = (ts: string[]) => ts.map(short).join(', ');
+  const list = (ts: string[]) =>
+    ts.length > 12
+      ? `${ts.slice(0, 12).map(short).join(', ')} ${ru ? `и ещё ${ts.length - 12}` : `and ${ts.length - 12} more`}`
+      : ts.map(short).join(', ');
   if (p.upTo) {
     out.push(
       ru

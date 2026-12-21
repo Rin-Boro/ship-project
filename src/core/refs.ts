@@ -30,7 +30,7 @@ export function commitRefs(c: Commit, taskRepo?: string): TaskId[] {
 }
 
 export function pullRefs(p: PullRequest, taskRepo?: string): TaskId[] {
-  const out = refsIn(p.title, p.repo, taskRepo);
+  const out = [...(p.tasks ?? []), ...refsIn(p.title, p.repo, taskRepo)];
   for (const m of (p.body ?? '').matchAll(BODY_REF)) out.push(...refsIn(m[1], p.repo, taskRepo));
   const b = BRANCH.exec(p.branch);
   if (b) out.push(taskId(p.repo, b[1], undefined, taskRepo));

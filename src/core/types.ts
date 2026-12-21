@@ -32,6 +32,8 @@ export interface PullRequest {
   mergedAt?: string;
   closedAt?: string;
   mergeSha?: string;
+  /** tasks the host already links to it, like GitHub's "closes #45" */
+  tasks?: TaskId[];
 }
 
 export interface Task {

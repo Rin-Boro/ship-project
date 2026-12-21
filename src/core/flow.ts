@@ -16,7 +16,7 @@ interface Live {
 }
 
 type Ev =
-  | { t: number; order: number; kind: 'pr-opened' | 'pr-closed'; repo: string; pr: number; tasks: TaskId[]; by?: string }
+  | { t: number; order: number; kind: 'pr-opened' | 'pr-closed'; repo: string; pr: number; tasks: TaskId[]; by?: string; title?: string }
   | { t: number; order: number; kind: 'merged'; repo: string; idx: number; tasks: TaskId[]; by?: string }
   | { t: number; order: number; kind: 'deployed'; repo: string; env: string; idx: number }
   | { t: number; order: number; kind: 'checked' | 'approved' | 'returned'; task: TaskId; by?: string; note?: string }
@@ -58,7 +58,7 @@ export function replay(facts: Facts, cfg: Config, now = Date.now()): Flow {
     if (!tasks.length) tasks = [taskId(p.repo, p.number)];
     pullTasks.set(`${p.repo}#${p.number}`, tasks);
     for (const t of tasks) if (p.author && !prOwner.has(t)) prOwner.set(t, p.author);
-    evs.push({ t: ms(p.openedAt), order: 0, kind: 'pr-opened', repo: p.repo, pr: p.number, tasks, by: p.author });
+    evs.push({ t: ms(p.openedAt), order: 0, kind: 'pr-opened', repo: p.repo, pr: p.number, tasks, by: p.author, title: p.title });
     if (p.closedAt && !p.mergedAt) evs.push({ t: ms(p.closedAt), order: 1, kind: 'pr-closed', repo: p.repo, pr: p.number, tasks });
   }
 
@@ -89,7 +89,8 @@ export function replay(facts: Facts, cfg: Config, now = Date.now()): Flow {
   for (const s of facts.signals ?? []) evs.push({ t: ms(s.at), order: 3, kind: s.kind, task: s.task, by: s.by, note: s.note });
   for (const t of known.values()) if (t.closedAt) evs.push({ t: ms(t.closedAt), order: 4, kind: 'closed', task: t.id });
 
-  evs.sort((a, b) => a.t - b.t || a.order - b.order);
+  // two deploys in the same second (a deploy branch rewritten at once): the newer code is the one that stayed
+  evs.sort((a, b) => a.t - b.t || a.order - b.order || (a.kind === 'deployed' && b.kind === 'deployed' ? a.idx - b.idx : 0));
 
   const live = new Map<TaskId, Live>();
   const get = (id: TaskId): Live => {
@@ -164,6 +165,8 @@ export function replay(facts: Facts, cfg: Config, now = Date.now()): Flow {
         for (const id of e.tasks) {
           const l = get(id);
           l.open.add(`${e.repo}#${e.pr}`);
+          // no issue behind it: the PR's title is the best name there is
+          l.state.title ??= e.title;
           if (!l.state.pulls.includes(`${e.repo}#${e.pr}`)) l.state.pulls.push(`${e.repo}#${e.pr}`);
           move(l, e.t, 'pr-opened', e.by);
         }
